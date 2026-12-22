@@ -1,0 +1,19 @@
+name: mobile_demo
+description: "A tiny app that ships through shared pipelines"
+publish_to: 'none'
+version: 1.0.0+1 # the pipeline replaces the +1
+
+environment:
+  sdk: ^3.14.4
+  flutter: 3.50.4 # exact: CI installs this version
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true

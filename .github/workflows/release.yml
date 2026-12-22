@@ -1,0 +1,53 @@
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      ios:
+        type: boolean
+        default: true
+      android:
+        type: boolean
+        default: true
+      upload-ios:
+        description: Send iOS to TestFlight
+        type: boolean
+        default: true
+      upload-android:
+        description: Send Android to Play internal testing
+        type: boolean
+        default: false # turn on once the Play account is verified
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false # never stop an upload halfway
+
+jobs:
+  flutter:
+    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@v1
+    # A template can lower permissions but not raise them, so grant them here.
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    with:
+      ios: ${{ inputs.ios }}
+      android: ${{ inputs.android }}
+      upload-ios: ${{ inputs.upload-ios }}
+      upload-android: ${{ inputs.upload-android }}
+    # These live in the "signing" and "store" environments, not in the repo's secrets.
+    # Passing them by name lets each job see only the ones in its own environment.
+    secrets:
+      MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
+      MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}

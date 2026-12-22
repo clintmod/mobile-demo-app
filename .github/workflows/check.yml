@@ -1,0 +1,17 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true # a newer push makes the old run pointless
+
+jobs:
+  flutter:
+    uses: clintmod/mobile-workflows/.github/workflows/flutter-check.yml@v1

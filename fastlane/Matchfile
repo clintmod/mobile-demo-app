@@ -1,0 +1,4 @@
+git_url "https://github.com/clintmod/mobile-certificates.git" # private
+storage_mode "git"
+type "appstore"
+app_identifier "com.clintmod.mobiledemo"
