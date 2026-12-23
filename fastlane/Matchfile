@@ -1,4 +1,5 @@
-git_url "https://github.com/clintmod/mobile-certificates.git" # private
+# Private. CI reads it over SSH with a deploy key; a laptop uses your own GitHub login.
+git_url ENV["MATCH_GIT_PRIVATE_KEY"] ? "git@github.com:clintmod/mobile-certificates.git" : "https://github.com/clintmod/mobile-certificates.git"
 storage_mode "git"
 type "appstore"
 app_identifier "com.clintmod.mobiledemo"
