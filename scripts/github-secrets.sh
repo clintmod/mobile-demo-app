@@ -8,8 +8,8 @@ set -euo pipefail
 
 signing=(ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD
   MATCH_PASSWORD MATCH_GIT_PRIVATE_KEY)
-store=(ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8)
-by_hand=(PLAY_JSON_KEY) # set with `gh secret set`, because it comes from Google as a file
+beta=(ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8)
+by_hand=(PLAY_JSON_KEY HIDE_FROM_LOGS) # set with `gh secret set`. See docs/setup.md
 
 fail() { echo "$*" >&2; exit 1; }
 
@@ -36,16 +36,16 @@ remove_from() {
 
 save() {
   local name
-  for name in "${signing[@]}" "${store[@]}"; do # check them all before saving any
+  for name in "${signing[@]}" "${beta[@]}"; do # check them all before saving any
     [ -n "${!name:-}" ] || fail "$name is empty. Run this through: mise run secrets"
     case "${!name}" in op://*) fail "$name is still a 1Password reference. Run this through: mise run secrets" ;; esac
   done
   save_to signing "${signing[@]}"
-  save_to store "${store[@]}"
+  save_to beta "${beta[@]}"
 }
 
 case "${1:-}" in
   save) save ;;
-  remove) remove_from signing "${signing[@]}"; remove_from store "${store[@]}" "${by_hand[@]}" ;;
+  remove) remove_from signing "${signing[@]}" "${by_hand[@]}"; remove_from beta "${beta[@]}" "${by_hand[@]}" ;;
   *) fail "Usage: $0 save | remove" ;;
 esac

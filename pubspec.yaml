@@ -1,7 +1,7 @@
 name: mobile_demo
 description: "A tiny app that ships through shared pipelines"
 publish_to: 'none'
-version: 1.0.1+1 # the pipeline replaces the +1
+version: 1.0.2+1
 
 environment:
   sdk: ^3.14.4

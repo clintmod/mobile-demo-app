@@ -9,7 +9,7 @@ Run `mise run github`. It protects `main`, so changes need a pull request and a 
 | Environment | Holds | Approval |
 |---|---|---|
 | `signing` | Certificates and the upload key | No |
-| `store` | Store logins | Yes, by you |
+| `beta` | Store logins, for TestFlight and Play internal testing | Yes, by you |
 
 1Password holds the master copy of every secret, and GitHub gets its own copy from there. That way a release doesn't need 1Password to be up, and each GitHub job still sees only its own environment. You need the [1Password CLI](https://developer.1password.com/docs/cli/get-started/) with the app integration turned on.
 
@@ -37,8 +37,9 @@ After steps 1 to 4 for iOS below, run these in order:
 |---|---|---|
 | `MATCH_PASSWORD` | signing | Made by `mise run vault` |
 | `MATCH_GIT_PRIVATE_KEY` | signing | The deploy key made by `mise run vault` |
-| `ASC_KEY_ID`, `ASC_ISSUER_ID` | store | Shown next to the API key |
-| `ASC_KEY_P8` | store | The `.p8` file, as base64 |
+| `ASC_KEY_ID`, `ASC_ISSUER_ID` | beta | Shown next to the API key |
+| `ASC_KEY_P8` | beta | The `.p8` file, as base64 |
+| `HIDE_FROM_LOGS` | signing | Optional. The name on your certificate, so the public logs don't show it. Set it with `gh secret set HIDE_FROM_LOGS --env signing`, which asks for the value |
 
 ## 3. Android
 
@@ -54,6 +55,6 @@ After steps 1 to 4 for iOS below, run these in order:
 | `ANDROID_KEYSTORE_BASE64` | signing | The `.jks` file, as base64 |
 | `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD` | signing | Made by `mise run vault` (the same for both) |
 | `ANDROID_KEY_ALIAS` | signing | `upload` |
-| `PLAY_JSON_KEY` | store | The contents of the JSON file. Set it with `gh secret set PLAY_JSON_KEY --env store < key.json` |
+| `PLAY_JSON_KEY` | beta | The contents of the JSON file. Set it with `gh secret set PLAY_JSON_KEY --env beta < key.json` |
 
-**Uploads arrive as drafts.** Until the app has been released once, Play accepts nothing else, so press Release in the console. After that, change the default in the `upload` lane to `completed`.
+**Uploads arrive as drafts.** Until the app has been released once, Play accepts nothing else, so press Release in the console. After that, set `play-release-status: completed` in `release.yml`.

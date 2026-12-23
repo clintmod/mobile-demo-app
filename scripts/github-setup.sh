@@ -3,7 +3,7 @@
 #   main:    changes need a pull request and a green check. Nobody can force-push or delete it
 #   v* tags: only an admin can create one, because a tag starts a release. Nobody can move or delete one
 #   signing: only a v* tag can use it
-#   store:   the same, and you must approve each release
+#   beta:    the same, and you must approve each release
 set -euo pipefail
 
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
@@ -69,4 +69,4 @@ environment() {
 
 tags_only='"deployment_branch_policy": {"protected_branches": false, "custom_branch_policies": true}'
 environment signing "{$tags_only}"
-environment store "{$tags_only, \"reviewers\": [{\"type\": \"User\", \"id\": $me}]}"
+environment beta "{$tags_only, \"reviewers\": [{\"type\": \"User\", \"id\": $me}]}"

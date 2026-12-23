@@ -19,7 +19,7 @@ run = [
   "dart format --output=none --set-exit-if-changed lib test",
   "flutter analyze",
   "flutter test",
-  "bundle exec ruby fastlane/Fastfile_test.rb",
+  "bundle exec fastlane lanes", # loads the shared lanes, but runs none
 ]
 
 [tasks.release]
