@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   flutter:
-    uses: clintmod/mobile-workflows/.github/workflows/flutter-promote.yml@0437dc761bd998e4552b7303960991f82c85edfb # testing
+    uses: clintmod/mobile-workflows/.github/workflows/promote.yml@7a961fa78e382e1d405c9ac95065168bc9270abe # testing
     permissions:
       contents: write # marks the GitHub Release as the latest
     with:

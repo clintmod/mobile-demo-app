@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   flutter:
-    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@0437dc761bd998e4552b7303960991f82c85edfb # testing
+    uses: clintmod/mobile-workflows/.github/workflows/release.yml@7a961fa78e382e1d405c9ac95065168bc9270abe # testing
     # A template can lower permissions but not raise them, so grant them here.
     permissions:
       contents: write # writes down which build shipped, in a GitHub Release

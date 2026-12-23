@@ -6,7 +6,7 @@ Pull request checks work without any of this. You only need it for `release.yml`
 
 ## 1. GitHub
 
-Run `mise run github`. It protects `main`, so changes need a pull request and a green `flutter / passed` check. It also lets only admins create `v*` tags, stops anyone from moving or deleting one, and creates three environments that only those tags can use:
+In [mobile-workflows](https://github.com/clintmod/mobile-workflows), run `mise run setup-app OWNER/APP flutter`. It protects `main`, so changes need a pull request and a green `flutter / passed` check. It also lets only admins create `v*` tags, stops anyone from moving or deleting one, and creates three environments that only those tags can use:
 
 | Environment | Holds | Approval |
 |---|---|---|
@@ -14,7 +14,7 @@ Run `mise run github`. It protects `main`, so changes need a pull request and a 
 | `beta` | Store logins, for TestFlight and Play internal testing | Yes, by you |
 | `production` | Store logins, for the public stores. `mise run secrets` leaves it empty on purpose, so this demo can't go public by accident | Yes, by you |
 
-**Before you give anyone else write access,** set `required_approving_review_count` to 1 in `scripts/github-setup.sh` and run it again. Merging needs no approval today, because GitHub doesn't let you approve your own pull request, and a release runs what's on `main` with the signing keys.
+**Before you give anyone else write access,** set `required_approving_review_count` to 1 in its `scripts/setup-app.sh` and run it again. Merging needs no approval today, because GitHub doesn't let you approve your own pull request, and a release runs what's on `main` with the signing keys.
 
 1Password holds the master copy of every secret, and GitHub gets its own copy from there. That way a release doesn't need 1Password to be up, and each GitHub job still sees only its own environment. You need the [1Password CLI](https://developer.1password.com/docs/cli/get-started/) with the app integration turned on.
 

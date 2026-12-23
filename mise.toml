@@ -41,10 +41,6 @@ run = 'gh workflow run promote.yml --ref "$usage_tag" -f platform="$usage_platfo
 description = "Record the checksum of every Android library, after a Gradle, Kotlin or Android update"
 run = "scripts/android-checksums.sh"
 
-[tasks.github]
-description = "Protect main and the version tags, and create the environments on GitHub"
-run = "scripts/github-setup.sh"
-
 [tasks.vault]
 description = "Make the release secrets and put them in 1Password"
 usage = '''
