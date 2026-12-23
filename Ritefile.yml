@@ -37,15 +37,24 @@ tasks:
     desc: Create the "signing" and "store" environments on GitHub
     cmd: scripts/github-environments.sh
 
-  secrets:android:
-    desc: Save the Android signing secrets to GitHub. It asks for the keystore password
+  vault:
+    desc: "Put the release secrets in 1Password. Usage: rite vault P8=/path/to/AuthKey_ID.p8 ISSUER=your-issuer-id"
     interactive: true
-    cmd: scripts/github-secrets.sh android "${KEYSTORE}"
+    cmd: scripts/vault.sh create "${KEYSTORE}" "${P8}" "${ISSUER}"
 
-  secrets:ios:
-    desc: "Save the iOS secrets to GitHub. Usage: rite secrets:ios P8=/path/to/AuthKey.p8"
-    interactive: true
-    cmd: scripts/github-secrets.sh ios "${P8}"
+  vault:archive:
+    desc: Move the 1Password items to the archive
+    prompt: Archive the release secrets in 1Password?
+    cmd: scripts/vault.sh archive
+
+  certificates:
+    desc: Make the iOS certificate and profile, using the secrets in 1Password
+    # match would push with the read-only CI token if it saw it, so leave that one out.
+    cmd: op run --env-file=fastlane/secrets.env -- env -u MATCH_GIT_BASIC_AUTHORIZATION bundle exec fastlane ios certificates
+
+  secrets:
+    desc: Copy the release secrets from 1Password to GitHub
+    cmd: op run --env-file=fastlane/secrets.env -- scripts/github-secrets.sh save
 
   secrets:remove:
     desc: Delete the release secrets from GitHub
