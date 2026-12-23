@@ -9,7 +9,7 @@ All of this app's CI is two short files. Everything else is shared.
 | File | When it runs |
 |---|---|
 | [check.yml](.github/workflows/check.yml) | Every pull request |
-| [release.yml](.github/workflows/release.yml) | When someone presses the button |
+| [release.yml](.github/workflows/release.yml) | When someone tags `main` with a version, like `v1.0.1` |
 
 The build and upload steps are Fastlane lanes in [fastlane/Fastfile](fastlane/Fastfile), so they run the same on a laptop as in CI. [Fastfile_test.rb](fastlane/Fastfile_test.rb) runs every lane against stubs, so a typo shows up in seconds and not halfway through a release.
 
@@ -27,5 +27,13 @@ flutter run
 Every tool and library is pinned, and the libraries have checksums. Dependabot opens the updates. After one that touches Gradle, run `mise run checksums` on its branch, or the Android build will refuse the new files.
 
 The checksum list also lets the dependency scan see the Android libraries. The known vulnerabilities we accept, all in build tools, are in [osv-scanner.toml](android/gradle/osv-scanner.toml) with a reason and an end date.
+
+## Releasing
+
+1. Raise the version in `pubspec.yaml` in a pull request, and merge it.
+2. Run `mise run release`. It tags `main`, and the tag starts the release.
+3. Read the MobSF reports saved with the run, then approve the upload.
+
+Only a `v*` tag can use the signing keys, only an admin can create one, and the pipeline refuses a tag that isn't on `main`.
 
 To connect your own store accounts, see [docs/setup.md](docs/setup.md).

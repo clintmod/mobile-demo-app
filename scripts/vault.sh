@@ -15,7 +15,7 @@ fail() { echo "$*" >&2; exit 1; }
 certificates_repo() { echo "$(gh api user --jq .login)/mobile-certificates"; }
 encode() { base64 <"$1" | tr -d '\n'; }
 
-has() { op item list --vault "$vault" --format json | grep -q "\"title\": *\"$1\""; }
+has() { grep -q "\"title\": *\"$1\"" <<<"$(op item list --vault "$vault" --format json)"; }
 
 # add TITLE CATEGORY FIELD...: makes an item from the shell variables named FIELD, then reads it
 # back. Values go through the environment because other programs can see a command line.

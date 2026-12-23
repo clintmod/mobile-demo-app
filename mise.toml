@@ -22,12 +22,17 @@ run = [
   "bundle exec ruby fastlane/Fastfile_test.rb",
 ]
 
+[tasks.release]
+description = "Release the version in pubspec.yaml, by tagging main"
+confirm = "Tag main and start a release?"
+run = "scripts/release.sh"
+
 [tasks.checksums]
 description = "Record the checksum of every Android library, after a Gradle, Kotlin or Android update"
 run = "scripts/android-checksums.sh"
 
 [tasks.github]
-description = "Protect main, and create the signing and store environments on GitHub"
+description = "Protect main and the version tags, and create the signing and store environments on GitHub"
 run = "scripts/github-setup.sh"
 
 [tasks.vault]
