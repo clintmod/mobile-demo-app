@@ -21,6 +21,8 @@ After the iOS and Android steps below, run these in order:
 | `rite certificates` | Makes the iOS certificate and profile, and pushes them, encrypted, to `mobile-certificates` |
 | `rite secrets` | Copies everything to GitHub |
 
+**To run these from a script or an agent,** run `rite service-account` once, after `rite vault`. 1Password approves one terminal session at a time, so without it you get a Touch ID prompt for nearly every command. It makes a service account that can only read the `mobile-demo` vault and keeps its token in the macOS Keychain. Anything running as you can then read these secrets without asking. `rite vault` still uses your own login, because it writes. To undo it, run `rite service-account:remove`, then delete the service account on 1Password.com.
+
 `fastlane/secrets.env` lists where each secret lives. It holds references, not values, so it's safe to commit. `rite secrets:remove` and `rite vault:archive` undo the last and first steps.
 
 ## 2. iOS
