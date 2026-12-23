@@ -24,4 +24,6 @@ flutter run
 
 [mise](https://mise.jdx.dev) installs the tools and runs the tasks. Both are in [mise.toml](mise.toml).
 
+Every tool and library is pinned, and the libraries have checksums. Dependabot opens the updates. After one that touches Gradle, run `mise run checksums` on its branch, or the Android build will refuse the new files.
+
 To connect your own store accounts, see [docs/setup.md](docs/setup.md).
