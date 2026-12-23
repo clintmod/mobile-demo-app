@@ -1,0 +1,5 @@
+# Settings for mobsfscan, the security scan in the PR checks.
+- ignore-rules:
+    # False alarm: this is fixed by targeting Android 10 or later. We do, but Flutter sets
+    # that in Gradle, and the scan only reads the manifest.
+    - android_task_hijacking2
