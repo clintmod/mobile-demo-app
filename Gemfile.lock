@@ -191,6 +191,7 @@ GEM
     os (1.1.4)
     ostruct (0.6.3)
     plist (3.7.3)
+    power_assert (3.1.1)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -236,6 +237,8 @@ GEM
     terminal-notifier (3.1.0)
     terminal-table (4.1.0)
       unicode-display_width (>= 1.1.1, < 4)
+    test-unit (3.8.0)
+      power_assert
     timeout (0.6.1)
     trailblazer-option (0.1.2)
     tsort (0.2.0)
@@ -278,6 +281,7 @@ PLATFORMS
 
 DEPENDENCIES
   fastlane (= 2.243.0)
+  test-unit
 
 CHECKSUMS
   CFPropertyList (3.0.8) sha256=2c99d0d980536d3d7ab252f7bd59ac8be50fbdd1ff487c98c949bb66bb114261
@@ -350,6 +354,7 @@ CHECKSUMS
   os (1.1.4) sha256=57816d6a334e7bd6aed048f4b0308226c5fb027433b67d90a9ab435f35108d3f
   ostruct (0.6.3) sha256=95a2ed4a4bd1d190784e666b47b2d3f078e4a9efda2fccf18f84ddc6538ed912
   plist (3.7.3) sha256=97b60da3572a281d3247b615648a5a05d6b143ec5c90b33bce54fb0aa283606f
+  power_assert (3.1.1) sha256=1a3acbcc0d6a9da20d95b548841073c871729a6f0b8ce3e6c66d669187144fab
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   prettyprint (0.2.1) sha256=d555d57ea6d7cf001d4774b693546a6bd88bec1e778ddffb5c60b68ceec4b7d4
   prism (2.3.0) sha256=1a12f07cfc8627ae13036759d3b02347752badaadd596a2e98b88d12f38d3ad3
@@ -377,6 +382,7 @@ CHECKSUMS
   simctl (1.6.10) sha256=b99077f4d13ad81eace9f86bf5ba4df1b0b893a4d1b368bd3ed59b5b27f9236b
   terminal-notifier (3.1.0) sha256=073609e9da7bb60176ffadda903c8d9231fcdf18ffa7074dc9478b63fe25c69c
   terminal-table (4.1.0) sha256=420b206116f1c8c68719814100ed760c57c61e12ae250f973a904b55f45c3266
+  test-unit (3.8.0) sha256=1ceb3b2b20516084c136c22f3d560e6ed5095cf858ab71d2c5a6321112b6f082
   timeout (0.6.1) sha256=78f57368a7e7bbadec56971f78a3f5ecbcfb59b7fcbb0a3ed6ddc08a5094accb
   trailblazer-option (0.1.2) sha256=20e4f12ea4e1f718c8007e7944ca21a329eee4eed9e0fa5dde6e8ad8ac4344a3
   tsort (0.2.0) sha256=9650a793f6859a43b6641671278f79cfead60ac714148aabe4e3f0060480089f

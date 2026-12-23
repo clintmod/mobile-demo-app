@@ -11,16 +11,17 @@ All of this app's CI is two short files. Everything else is shared.
 | [check.yml](.github/workflows/check.yml) | Every pull request |
 | [release.yml](.github/workflows/release.yml) | When someone presses the button |
 
-The build and upload steps are Fastlane lanes in [fastlane/Fastfile](fastlane/Fastfile), so they run the same on a laptop as in CI.
+The build and upload steps are Fastlane lanes in [fastlane/Fastfile](fastlane/Fastfile), so they run the same on a laptop as in CI. [Fastfile_test.rb](fastlane/Fastfile_test.rb) runs every lane against stubs, so a typo shows up in seconds and not halfway through a release.
 
 ## Trying it
 
 ```sh
-rite setup   # gems and Flutter packages
-rite check   # what a pull request runs: format, analysis, tests
+mise install       # Ruby, Java and Flutter, at the versions this app uses
+mise run setup     # gems and Flutter packages
+mise run check     # what a pull request runs: format, analysis, tests
 flutter run
 ```
 
-[rite](https://github.com/clintmod/rite) is a task runner. The commands behind each task are in [Ritefile.yml](Ritefile.yml).
+[mise](https://mise.jdx.dev) installs the tools and runs the tasks. Both are in [mise.toml](mise.toml).
 
 To connect your own store accounts, see [docs/setup.md](docs/setup.md).

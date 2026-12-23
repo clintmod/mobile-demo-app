@@ -1,0 +1,62 @@
+# Tools and tasks for a laptop. `mise install` gets the tools, `mise tasks` lists the tasks.
+
+[tools]
+ruby = "3.4.13" # CI reads this line too
+java = "temurin-17"
+flutter = "3.50.4" # same as pubspec.yaml, which CI reads. If they differ, `flutter pub get` fails
+
+[tasks.setup]
+description = "Install the gems and Flutter packages"
+run = ["bundle install", "flutter pub get --enforce-lockfile"]
+
+[tasks.clean]
+description = "Remove build output"
+run = "flutter clean"
+
+[tasks.check]
+description = "Run what a pull request runs, minus the platform builds"
+run = [
+  "dart format --output=none --set-exit-if-changed lib test",
+  "flutter analyze",
+  "flutter test",
+  "bundle exec ruby fastlane/Fastfile_test.rb",
+]
+
+[tasks.github]
+description = "Protect main, and create the signing and store environments on GitHub"
+run = "scripts/github-setup.sh"
+
+[tasks.vault]
+description = "Make the release secrets and put them in 1Password"
+usage = '''
+arg "[key_file]" help="The App Store Connect key, AuthKey_ID.p8. Only needed the first time"
+arg "[issuer_id]" help="The issuer ID shown above the key in App Store Connect"
+'''
+run = 'scripts/vault.sh create "${usage_key_file:-}" "${usage_issuer_id:-}"'
+
+[tasks."vault:archive"]
+description = "Move the 1Password items to the archive and delete the deploy key"
+confirm = "Archive the release secrets in 1Password and delete the deploy key?"
+run = "scripts/vault.sh archive"
+
+[tasks.service-account]
+description = "Let the certificates and secrets tasks read 1Password without Touch ID, for automation"
+run = "scripts/service-account.sh create"
+
+[tasks."service-account:remove"]
+description = "Take the automation token off this Mac"
+run = "scripts/service-account.sh remove"
+
+[tasks.certificates]
+description = "Make the iOS certificate and profile, using the secrets in 1Password"
+# match would try to push with CI's read-only deploy key if it saw it, so leave that one out.
+run = "scripts/service-account.sh run env -u MATCH_GIT_PRIVATE_KEY bundle exec fastlane ios certificates"
+
+[tasks.secrets]
+description = "Copy the release secrets from 1Password to GitHub"
+run = "scripts/service-account.sh run scripts/github-secrets.sh save"
+
+[tasks."secrets:remove"]
+description = "Delete the release secrets from GitHub"
+confirm = "Delete all the release secrets from GitHub?"
+run = "scripts/github-secrets.sh remove"
