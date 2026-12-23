@@ -1,8 +1,5 @@
 version: '3'
 
-vars:
-  KEYSTORE: '${HOME}/.keystores/mobile-demo-upload.jks'
-
 tasks:
   default:
     desc: List the tasks
@@ -25,26 +22,17 @@ tasks:
       - flutter analyze
       - flutter test
 
-  keystore:
-    desc: Make the Android upload key. It asks for a password; keep that in your password manager
-    cmds:
-      - mkdir -p "$(dirname "${KEYSTORE}")"
-      - keytool -genkeypair -keystore "${KEYSTORE}" -alias upload -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=mobile-demo-app"
-    status:
-      - test -f "${KEYSTORE}"
-
   github:
     desc: Create the "signing" and "store" environments on GitHub
     cmd: scripts/github-environments.sh
 
   vault:
-    desc: "Put the release secrets in 1Password. Usage: rite vault P8=/path/to/AuthKey_ID.p8 ISSUER=your-issuer-id"
-    interactive: true
-    cmd: scripts/vault.sh create "${KEYSTORE}" "${P8}" "${ISSUER}"
+    desc: "Make the release secrets and put them in 1Password. Usage: rite vault P8=/path/to/AuthKey_ID.p8 ISSUER=your-issuer-id"
+    cmd: scripts/vault.sh create "${P8}" "${ISSUER}"
 
   vault:archive:
-    desc: Move the 1Password items to the archive
-    prompt: Archive the release secrets in 1Password?
+    desc: Move the 1Password items to the archive and delete the deploy key
+    prompt: Archive the release secrets in 1Password and delete the deploy key?
     cmd: scripts/vault.sh archive
 
   service-account:
@@ -57,8 +45,8 @@ tasks:
 
   certificates:
     desc: Make the iOS certificate and profile, using the secrets in 1Password
-    # match would push with the read-only CI token if it saw it, so leave that one out.
-    cmd: scripts/service-account.sh run env -u MATCH_GIT_BASIC_AUTHORIZATION bundle exec fastlane ios certificates
+    # match would try to push with CI's read-only deploy key if it saw it, so leave that one out.
+    cmd: scripts/service-account.sh run env -u MATCH_GIT_PRIVATE_KEY bundle exec fastlane ios certificates
 
   secrets:
     desc: Copy the release secrets from 1Password to GitHub

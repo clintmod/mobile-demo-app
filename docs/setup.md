@@ -13,11 +13,11 @@ Run `rite github`. It creates two environments that only `main` can use:
 
 1Password holds the master copy of every secret, and GitHub gets its own copy from there. That way a release doesn't need 1Password to be up, and each GitHub job still sees only its own environment. You need the [1Password CLI](https://developer.1password.com/docs/cli/get-started/) with the app integration turned on.
 
-After the iOS and Android steps below, run these in order:
+After steps 1 to 4 for iOS below, run these in order:
 
 | Command | What it does |
 |---|---|
-| `rite vault P8=/path/to/AuthKey_ID.p8 ISSUER=your-issuer-id` | Puts the secrets in a `mobile-demo` vault. It makes the `match` password, and asks for the keystore password and a GitHub token |
+| `rite vault P8=/path/to/AuthKey_ID.p8 ISSUER=your-issuer-id` | Puts the secrets in a `mobile-demo` vault. It makes the `match` password, the Android upload key and a read-only deploy key for `mobile-certificates` |
 | `rite certificates` | Makes the iOS certificate and profile, and pushes them, encrypted, to `mobile-certificates` |
 | `rite secrets` | Copies everything to GitHub |
 
@@ -31,21 +31,20 @@ After the iOS and Android steps below, run these in order:
 2. **Create the app** in [App Store Connect](https://appstoreconnect.apple.com/apps) with that ID. The name has to be unique in the whole store.
 3. **Make an API key** under Users and Access → Integrations, with the App Manager role. The `.p8` file downloads only once.
 4. **Create a private repo** named `mobile-certificates`. `rite certificates` fills it.
-5. **Make a read-only token** for that repo when `rite vault` asks: a fine-grained token with Contents set to Read.
-6. **Add yourself** to an internal testing group in TestFlight.
+5. **Add yourself** to an internal testing group in TestFlight.
 
 | Secret | Environment | Value |
 |---|---|---|
 | `MATCH_PASSWORD` | signing | Made by `rite vault` |
-| `MATCH_GIT_BASIC_AUTHORIZATION` | signing | `printf '%s' 'USERNAME:TOKEN' \| base64` |
+| `MATCH_GIT_PRIVATE_KEY` | signing | The deploy key made by `rite vault` |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID` | store | Shown next to the API key |
 | `ASC_KEY_P8` | store | The `.p8` file, as base64 |
 
 ## 3. Android
 
 1. **Create the app** in [Play Console](https://play.google.com/console) with the package name `com.clintmod.mobiledemo`.
-2. **Make the upload key:** `rite keystore`. Back up the file.
-3. **Save the secrets** as in section 1, then run the release with only `android` ticked. Download the `android` artifact.
+2. **Save the secrets** as in section 1. `rite vault` makes the upload key.
+3. **Build it:** run the release with only `android` ticked. Download the `android` artifact.
 4. **Upload that AAB by hand** to Internal testing and accept Play App Signing. Google wants the first one done in the browser.
 5. **Make a service account** in Google Cloud, turn on the Google Play Android Developer API, and create a JSON key.
 6. **Invite the service account's email** in Play Console under Users and permissions. Give it this app only, with permission to release to testing tracks.
@@ -53,7 +52,7 @@ After the iOS and Android steps below, run these in order:
 | Secret | Environment | Value |
 |---|---|---|
 | `ANDROID_KEYSTORE_BASE64` | signing | The `.jks` file, as base64 |
-| `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD` | signing | The password from step 2 (the same for both) |
+| `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_PASSWORD` | signing | Made by `rite vault` (the same for both) |
 | `ANDROID_KEY_ALIAS` | signing | `upload` |
 | `PLAY_JSON_KEY` | store | The contents of the JSON file. Set it with `gh secret set PLAY_JSON_KEY --env store < key.json` |
 
