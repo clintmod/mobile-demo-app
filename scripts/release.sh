@@ -15,6 +15,9 @@ result=$(gh api "repos/$repo/commits/$commit/check-runs?check_name=flutter%20/%2
 [ "$result" = success ] || fail "The checks on main haven't passed (${result:-not run})"
 
 git tag --annotate "$tag" "$commit" --message "$tag"
-git push --quiet origin "$tag"
+git push --quiet origin "$tag" || {
+  git tag --delete "$tag" >/dev/null # or the next try would think it's released
+  fail "Couldn't push $tag, so nothing was released"
+}
 echo "Tagged $(git log -1 --format='%h %s' "$commit") as $tag"
 echo "https://github.com/$repo/actions/workflows/release.yml"

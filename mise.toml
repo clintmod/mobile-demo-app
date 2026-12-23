@@ -41,17 +41,14 @@ run = 'gh workflow run promote.yml --ref "$usage_tag" -f platform="$usage_platfo
 description = "Record the checksum of every Android library, after a Gradle, Kotlin or Android update"
 run = "scripts/android-checksums.sh"
 
-[tasks.github]
-description = "Protect main and the version tags, and create the signing and store environments on GitHub"
-run = "scripts/github-setup.sh"
-
 [tasks.vault]
 description = "Make the release secrets and put them in 1Password"
 usage = '''
-arg "[key_file]" help="The App Store Connect key, AuthKey_ID.p8. Only needed the first time"
-arg "[issuer_id]" help="The issuer ID shown above the key in App Store Connect"
+flag "--certificates-key <file>" help="The App Manager key, AuthKey_ID.p8. Only needed the first time"
+flag "--upload-key <file>" help="The Developer key, AuthKey_ID.p8. Only needed the first time"
+flag "--issuer <id>" help="The issuer ID shown above the keys in App Store Connect"
 '''
-run = 'scripts/vault.sh create "${usage_key_file:-}" "${usage_issuer_id:-}"'
+run = 'scripts/vault.sh create "${usage_certificates_key:-}" "${usage_upload_key:-}" "${usage_issuer:-}"'
 
 [tasks."vault:archive"]
 description = "Move the 1Password items to the archive and delete the deploy key"
@@ -68,12 +65,11 @@ run = "scripts/service-account.sh remove"
 
 [tasks.certificates]
 description = "Make the iOS certificate and profile, using the secrets in 1Password"
-# match would try to push with CI's read-only deploy key if it saw it, so leave that one out.
-run = "scripts/service-account.sh run env -u MATCH_GIT_PRIVATE_KEY bundle exec fastlane ios certificates"
+run = "scripts/service-account.sh run fastlane/certificates.env bundle exec fastlane ios certificates"
 
 [tasks.secrets]
 description = "Copy the release secrets from 1Password to GitHub"
-run = "scripts/service-account.sh run scripts/github-secrets.sh save"
+run = "scripts/service-account.sh run fastlane/secrets.env scripts/github-secrets.sh save"
 
 [tasks."secrets:remove"]
 description = "Delete the release secrets from GitHub"

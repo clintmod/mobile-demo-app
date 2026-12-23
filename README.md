@@ -1,4 +1,4 @@
-# mobile-demo-app
+# mobile-demo-flutter
 
 A tiny Flutter app that ships through the shared pipelines in [mobile-workflows](https://github.com/clintmod/mobile-workflows). The app shows its own build number, build time and commit, so you can trace what's on the phone back to the code.
 

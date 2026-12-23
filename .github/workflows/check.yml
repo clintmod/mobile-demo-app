@@ -14,4 +14,6 @@ concurrency:
 
 jobs:
   flutter:
-    uses: clintmod/mobile-workflows/.github/workflows/flutter-check.yml@ccafbc1d4ef4848c10a7a706b2816473d2fe2002 # v2.0.0
+    uses: clintmod/mobile-workflows/.github/workflows/flutter-check.yml@2cf8cea1a7a5fb0c51fba7ca2f94dadef3b8f414 # v3.0.0
+    with:
+      test-shards: "[1, 2]"
