@@ -1,22 +1,9 @@
+# Starts when someone runs `mise run release`, which tags main.
 name: Release
 
 on:
-  workflow_dispatch:
-    inputs:
-      ios:
-        type: boolean
-        default: true
-      android:
-        type: boolean
-        default: true
-      upload-ios:
-        description: Send iOS to TestFlight
-        type: boolean
-        default: true
-      upload-android:
-        description: Send Android to Play internal testing
-        type: boolean
-        default: false # turn on once the Play account is verified
+  push:
+    tags: ["v*"]
 
 permissions:
   contents: read
@@ -27,17 +14,14 @@ concurrency:
 
 jobs:
   flutter:
-    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@b6b4ecfb9ace0a8af7c31afae5742ab7a9046403 # v1.3.1
+    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@e1dd308ba15ec69b17a5373d06dec175ba29e5e2 # v1.4.0
     # A template can lower permissions but not raise them, so grant them here.
     permissions:
       contents: read
       id-token: write
       attestations: write
     with:
-      ios: ${{ inputs.ios }}
-      android: ${{ inputs.android }}
-      upload-ios: ${{ inputs.upload-ios }}
-      upload-android: ${{ inputs.upload-android }}
+      upload-android: false # turn on once the Play account is verified
     # These live in the "signing" and "store" environments, not in the repo's secrets.
     # Passing them by name lets each job see only the ones in its own environment.
     secrets:

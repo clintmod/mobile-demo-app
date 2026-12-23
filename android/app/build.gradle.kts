@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         applicationId = "com.clintmod.mobiledemo"
-        minSdk = flutter.minSdkVersion
+        minSdk = 26 // Android 8. Flutter's default is 7, which no longer gets security fixes
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName

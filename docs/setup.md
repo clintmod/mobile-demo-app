@@ -1,10 +1,10 @@
 # Connecting the store accounts
 
-Pull request checks work without any of this. You only need it for `release.yml`. Do iOS and Android in either order; the release form has separate checkboxes for building and uploading each one. Android can be built, signed and attested before you have a Play account; only the upload needs one.
+Pull request checks work without any of this. You only need it for `release.yml`. Do iOS and Android in either order. To leave one out, set `ios`, `android`, `upload-ios` or `upload-android` to `false` in `release.yml`. Android can be built, signed and attested before you have a Play account; only the upload needs one.
 
 ## 1. GitHub
 
-Run `mise run github`. It protects `main`, so changes need a pull request and a green `passed` check. It also creates two environments that only `main` can use:
+Run `mise run github`. It protects `main`, so changes need a pull request and a green `passed` check. It also lets only admins create `v*` tags, stops anyone from moving or deleting one, and creates two environments that only those tags can use:
 
 | Environment | Holds | Approval |
 |---|---|---|
@@ -44,7 +44,7 @@ After steps 1 to 4 for iOS below, run these in order:
 
 1. **Create the app** in [Play Console](https://play.google.com/console) with the package name `com.clintmod.mobiledemo`.
 2. **Save the secrets** as in section 1. `mise run vault` makes the upload key.
-3. **Build it:** run the release with only `android` ticked. Download the `android` artifact.
+3. **Build it:** run a release with `upload-android: false`. Download the `android` artifact.
 4. **Upload that AAB by hand** to Internal testing and accept Play App Signing. Google wants the first one done in the browser.
 5. **Make a service account** in Google Cloud, turn on the Google Play Android Developer API, and create a JSON key.
 6. **Invite the service account's email** in Play Console under Users and permissions. Give it this app only, with permission to release to testing tracks.
