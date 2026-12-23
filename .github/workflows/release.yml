@@ -14,19 +14,20 @@ concurrency:
 
 jobs:
   flutter:
-    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@d8bbe3a81e0ea75c329d89a5be402835a959749e # v1.5.0
+    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@ccafbc1d4ef4848c10a7a706b2816473d2fe2002 # v2.0.0
     # A template can lower permissions but not raise them, so grant them here.
     permissions:
-      contents: read
+      contents: write # writes down which build shipped, in a GitHub Release
       id-token: write
       attestations: write
     with:
       upload-android: false # turn on once the Play account is verified
-    # These live in the "signing" and "store" environments, not in the repo's secrets.
+    # These live in the "signing" and "beta" environments, not in the repo's secrets.
     # Passing them by name lets each job see only the ones in its own environment.
     secrets:
       MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
       MATCH_GIT_PRIVATE_KEY: ${{ secrets.MATCH_GIT_PRIVATE_KEY }}
+      HIDE_FROM_LOGS: ${{ secrets.HIDE_FROM_LOGS }}
       ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
       ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
@@ -35,3 +36,20 @@ jobs:
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
+
+  # This repo is public, so anyone can download the files from a run. Apple puts the account
+  # owner's name in a signed app. Nothing needs these files once the upload is done.
+  delete-ios-files:
+    if: always()
+    needs: flutter
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: write
+    steps:
+      - run: |
+          for name in ios mobsf-ios; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$name" --jq '.artifacts[].id' |
+              while read -r id; do gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}
