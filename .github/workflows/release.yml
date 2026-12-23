@@ -27,7 +27,7 @@ concurrency:
 
 jobs:
   flutter:
-    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@v1
+    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@b6b4ecfb9ace0a8af7c31afae5742ab7a9046403 # v1.3.1
     # A template can lower permissions but not raise them, so grant them here.
     permissions:
       contents: read

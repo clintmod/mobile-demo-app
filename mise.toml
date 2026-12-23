@@ -2,7 +2,7 @@
 
 [tools]
 ruby = "3.4.13" # CI reads this line too
-java = "temurin-17"
+java = "temurin-17.0.21+9" # same as CI
 flutter = "3.50.4" # same as pubspec.yaml, which CI reads. If they differ, `flutter pub get` fails
 
 [tasks.setup]
@@ -21,6 +21,10 @@ run = [
   "flutter test",
   "bundle exec ruby fastlane/Fastfile_test.rb",
 ]
+
+[tasks.checksums]
+description = "Record the checksum of every Android library, after a Gradle, Kotlin or Android update"
+run = "scripts/android-checksums.sh"
 
 [tasks.github]
 description = "Protect main, and create the signing and store environments on GitHub"
