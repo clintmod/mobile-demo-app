@@ -11,7 +11,7 @@ All of this app's CI is two short files. Everything else is shared.
 | [check.yml](.github/workflows/check.yml) | Every pull request |
 | [release.yml](.github/workflows/release.yml) | When someone presses the button |
 
-The build and upload steps are Fastlane lanes in [fastlane/Fastfile](fastlane/Fastfile), so they run the same on a laptop as in CI.
+The build and upload steps are Fastlane lanes in [fastlane/Fastfile](fastlane/Fastfile), so they run the same on a laptop as in CI. [Fastfile_test.rb](fastlane/Fastfile_test.rb) runs every lane against stubs, so a typo shows up in seconds and not halfway through a release.
 
 ## Trying it
 
