@@ -11,7 +11,13 @@ Run `rite github`. It creates two environments that only `main` can use:
 | `signing` | Certificates and the upload key | No |
 | `store` | Store logins | Yes, by you |
 
-Add each secret below with `gh secret set NAME --env signing` or `--env store`. It asks for the value, so nothing ends up in your shell history. For a file, use `base64 -i FILE | gh secret set NAME --env ...`.
+Then save the secrets. Each task asks for what it needs, so nothing ends up in your shell history:
+
+- `rite secrets:android` after `rite keystore`. It checks the password before saving anything.
+- `rite secrets:ios P8=/path/to/AuthKey.p8` after the iOS steps below.
+- `gh secret set PLAY_JSON_KEY --env store < key.json` once the Play service account exists.
+
+`rite secrets:remove` deletes them all.
 
 ## 2. iOS
 
