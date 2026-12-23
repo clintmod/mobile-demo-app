@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Copies the release secrets from the environment to GitHub. `rite secrets` fills the
+# Copies the release secrets from the environment to GitHub. `mise run secrets` fills the
 # environment from 1Password first.
 #
 #   github-secrets.sh save
@@ -37,8 +37,8 @@ remove_from() {
 save() {
   local name
   for name in "${signing[@]}" "${store[@]}"; do # check them all before saving any
-    [ -n "${!name:-}" ] || fail "$name is empty. Run this through: rite secrets"
-    case "${!name}" in op://*) fail "$name is still a 1Password reference. Run this through: rite secrets" ;; esac
+    [ -n "${!name:-}" ] || fail "$name is empty. Run this through: mise run secrets"
+    case "${!name}" in op://*) fail "$name is still a 1Password reference. Run this through: mise run secrets" ;; esac
   done
   save_to signing "${signing[@]}"
   save_to store "${store[@]}"
