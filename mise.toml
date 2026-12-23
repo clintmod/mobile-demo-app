@@ -14,7 +14,7 @@ description = "Remove build output"
 run = "flutter clean"
 
 [tasks.check]
-description = "Run what a pull request runs, minus the platform builds"
+description = "Run what a pull request runs, minus the platform builds and security scans"
 run = [
   "dart format --output=none --set-exit-if-changed lib test",
   "flutter analyze",
