@@ -16,11 +16,12 @@ The build and upload steps are Fastlane lanes in [fastlane/Fastfile](fastlane/Fa
 ## Trying it
 
 ```sh
-rite setup   # gems and Flutter packages
-rite check   # what a pull request runs: format, analysis, tests
+mise install       # Ruby, Java and Flutter, at the versions this app uses
+mise run setup     # gems and Flutter packages
+mise run check     # what a pull request runs: format, analysis, tests
 flutter run
 ```
 
-[rite](https://github.com/clintmod/rite) is a task runner. The commands behind each task are in [Ritefile.yml](Ritefile.yml).
+[mise](https://mise.jdx.dev) installs the tools and runs the tasks. Both are in [mise.toml](mise.toml).
 
 To connect your own store accounts, see [docs/setup.md](docs/setup.md).
