@@ -36,3 +36,18 @@ tasks:
   github:
     desc: Create the "signing" and "store" environments on GitHub
     cmd: scripts/github-environments.sh
+
+  secrets:android:
+    desc: Save the Android signing secrets to GitHub. It asks for the keystore password
+    interactive: true
+    cmd: scripts/github-secrets.sh android "${KEYSTORE}"
+
+  secrets:ios:
+    desc: "Save the iOS secrets to GitHub. Usage: rite secrets:ios P8=/path/to/AuthKey.p8"
+    interactive: true
+    cmd: scripts/github-secrets.sh ios "${P8}"
+
+  secrets:remove:
+    desc: Delete the release secrets from GitHub
+    prompt: Delete all the release secrets from GitHub?
+    cmd: scripts/github-secrets.sh remove
