@@ -57,7 +57,7 @@ create_android_upload_key() {
   local alias=upload password keystore_base64
   password=$(openssl rand -hex 24)
   STOREPASS=$password keytool -genkeypair -keystore "$work/upload.jks" -storepass:env STOREPASS \
-    -alias "$alias" -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=mobile-demo-app" 2>"$work/keytool.log" ||
+    -alias "$alias" -keyalg RSA -keysize 4096 -validity 10000 -dname "CN=mobile-demo-flutter" 2>"$work/keytool.log" ||
     fail "keytool failed: $(cat "$work/keytool.log")"
   keystore_base64=$(encode "$work/upload.jks")
   add android-upload-key PASSWORD password alias keystore_base64
