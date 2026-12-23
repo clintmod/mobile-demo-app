@@ -4,12 +4,13 @@ A tiny Flutter app that ships through the shared pipelines in [mobile-workflows]
 
 ## The point
 
-All of this app's CI is two short files. Everything else is shared.
+All of this app's CI is three short files. Everything else is shared.
 
 | File | When it runs |
 |---|---|
 | [check.yml](.github/workflows/check.yml) | Every pull request |
 | [release.yml](.github/workflows/release.yml) | When someone tags `main` with a version, like `v1.0.1` |
+| [promote.yml](.github/workflows/promote.yml) | When someone sends a tested version to the public stores |
 
 The build and upload steps are [shared Fastlane lanes](https://github.com/clintmod/mobile-workflows/blob/main/fastlane/Fastfile), so they run the same on a laptop as in CI. All this app keeps is its ID and where its certificates live. Its [Fastfile](fastlane/Fastfile) is two lines.
 
@@ -35,6 +36,8 @@ The checksum list also lets the dependency scan see the Android libraries. The k
 1. Raise the version in `pubspec.yaml` in a pull request, and merge it.
 2. Run `mise run release`. It tags `main`, and the tag starts the release.
 3. Read the MobSF reports saved with the run, then approve the upload. The iOS files are deleted after that, because this repo is public and they show the name on the certificate.
+
+To send that build to the public stores, run `mise run promote v1.0.2`. It doesn't rebuild anything. This demo stays in beta, so its `production` environment has no store logins.
 
 Only a `v*` tag can use the signing keys, only an admin can create one, and the pipeline refuses a tag that isn't on `main`.
 

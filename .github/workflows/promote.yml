@@ -1,0 +1,36 @@
+# Sends a build that testers approved to the public stores. Start it with `mise run promote v1.0.2`.
+name: Promote
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        type: choice
+        options: [ios, android, both]
+        default: ios # until the Play account is verified
+      rollout:
+        description: Percent of Android users. Run it again with a bigger number to go further
+        default: "5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promote
+  cancel-in-progress: false
+
+jobs:
+  flutter:
+    uses: clintmod/mobile-workflows/.github/workflows/flutter-promote.yml@ccafbc1d4ef4848c10a7a706b2816473d2fe2002 # v2.0.0
+    permissions:
+      contents: write # marks the GitHub Release as the latest
+    with:
+      ios: ${{ inputs.platform != 'android' }}
+      android: ${{ inputs.platform != 'ios' }}
+      rollout: ${{ inputs.rollout }}
+    # These come from the "production" environment.
+    secrets:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}

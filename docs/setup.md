@@ -4,12 +4,13 @@ Pull request checks work without any of this. You only need it for `release.yml`
 
 ## 1. GitHub
 
-Run `mise run github`. It protects `main`, so changes need a pull request and a green `passed` check. It also lets only admins create `v*` tags, stops anyone from moving or deleting one, and creates two environments that only those tags can use:
+Run `mise run github`. It protects `main`, so changes need a pull request and a green `passed` check. It also lets only admins create `v*` tags, stops anyone from moving or deleting one, and creates three environments that only those tags can use:
 
 | Environment | Holds | Approval |
 |---|---|---|
 | `signing` | Certificates and the upload key | No |
 | `beta` | Store logins, for TestFlight and Play internal testing | Yes, by you |
+| `production` | Store logins, for the public stores. `mise run secrets` leaves it empty on purpose, so this demo can't go public by accident | Yes, by you |
 
 1Password holds the master copy of every secret, and GitHub gets its own copy from there. That way a release doesn't need 1Password to be up, and each GitHub job still sees only its own environment. You need the [1Password CLI](https://developer.1password.com/docs/cli/get-started/) with the app integration turned on.
 

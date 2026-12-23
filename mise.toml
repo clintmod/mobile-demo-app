@@ -27,6 +27,16 @@ description = "Release the version in pubspec.yaml, by tagging main"
 confirm = "Tag main and start a release?"
 run = "scripts/release.sh"
 
+[tasks.promote]
+description = "Send a build that testers approved to the public stores. Usage: mise run promote v1.0.2 --platform both --rollout 20"
+usage = '''
+arg "<tag>" help="The version tag, like v1.0.2"
+flag "--platform <platform>" default="ios" help="ios, android or both"
+flag "--rollout <percent>" default="5" help="Percent of Android users, from 1 to 100"
+'''
+confirm = "Start a promotion to the public stores? You approve it on GitHub before anything is sent."
+run = 'gh workflow run promote.yml --ref "$usage_tag" -f platform="$usage_platform" -f rollout="$usage_rollout"'
+
 [tasks.checksums]
 description = "Record the checksum of every Android library, after a Gradle, Kotlin or Android update"
 run = "scripts/android-checksums.sh"
