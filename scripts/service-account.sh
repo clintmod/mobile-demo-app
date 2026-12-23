@@ -27,7 +27,7 @@ create() {
     fail "The Keychain didn't save the token. Revoke $name on 1Password.com, then try again."
   OP_SERVICE_ACCOUNT_TOKEN=$token op vault get "$vault" >/dev/null ||
     fail "The token is saved, but it can't read the $vault vault."
-  echo "Saved. rite certificates and rite secrets won't ask for Touch ID now."
+  echo "Saved. mise run certificates and mise run secrets won't ask for Touch ID now."
 }
 
 remove() {

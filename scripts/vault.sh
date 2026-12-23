@@ -70,7 +70,7 @@ create_certificates_deploy_key() {
 create_app_store_connect() {
   local key_file=$1 issuer_id=$2 name key_id key_base64
   if ! [ -f "$key_file" ] || [ -z "$issuer_id" ]; then
-    fail "Run: rite vault P8=/path/to/AuthKey_ID.p8 ISSUER=your-issuer-id"
+    fail "Run: mise run vault /path/to/AuthKey_ID.p8 your-issuer-id"
   fi
   openssl pkey -in "$key_file" -noout 2>/dev/null || fail "$key_file isn't a private key."
   name=$(basename "$key_file" .p8)
