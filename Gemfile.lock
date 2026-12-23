@@ -1,7 +1,7 @@
 GIT
   remote: https://github.com/clintmod/mobile-workflows
-  revision: 351e8ec5935c593842addf629ba458bc613f4de5
-  ref: 351e8ec5935c593842addf629ba458bc613f4de5
+  revision: 4e3181f644691319b12f4a1d592f4550afe84524
+  tag: v3.1.0
   specs:
     mobile_lanes (1.0.0)
       fastlane (= 2.243.0)
