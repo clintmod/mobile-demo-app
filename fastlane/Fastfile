@@ -25,7 +25,25 @@ def flutter_build(*args)
   end
 end
 
+# An API key instead of an Apple ID: no password, no two-factor code. Later steps pick it up.
+def use_api_key
+  require_env!("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_KEY_P8")
+  app_store_connect_api_key(
+    key_id: ENV["ASC_KEY_ID"],
+    issuer_id: ENV["ASC_ISSUER_ID"],
+    key_content: ENV["ASC_KEY_P8"],
+    is_key_content_base64: true
+  )
+end
+
 platform :ios do
+  desc "Make the certificate and profile, or fetch them if they exist. For a laptop: CI only reads them"
+  lane :certificates do
+    require_env!("MATCH_PASSWORD")
+    use_api_key
+    match(type: "appstore")
+  end
+
   desc "Build and sign build/app.ipa"
   lane :build do
     require_env!("MATCH_PASSWORD")
@@ -55,13 +73,7 @@ platform :ios do
 
   desc "Send build/app.ipa to TestFlight"
   lane :upload do
-    require_env!("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_KEY_P8")
-    app_store_connect_api_key(
-      key_id: ENV["ASC_KEY_ID"],
-      issuer_id: ENV["ASC_ISSUER_ID"],
-      key_content: ENV["ASC_KEY_P8"],
-      is_key_content_base64: true
-    )
+    use_api_key
     upload_to_testflight(ipa: "build/app.ipa", skip_waiting_for_build_processing: true)
   end
 
