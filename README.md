@@ -8,7 +8,7 @@ All of this app's CI is three short files. Everything else is shared.
 
 | File | When it runs |
 |---|---|
-| [check.yml](.github/workflows/check.yml) | Every pull request |
+| [check.yml](.github/workflows/check.yml) | Every pull request, and again on `main` after the merge |
 | [release.yml](.github/workflows/release.yml) | When someone tags `main` with a version, like `v1.0.1` |
 | [promote.yml](.github/workflows/promote.yml) | When someone sends a tested version to the public stores |
 
