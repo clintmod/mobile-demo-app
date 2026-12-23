@@ -11,10 +11,11 @@ permissions:
 concurrency:
   group: release
   cancel-in-progress: false # never stop an upload halfway
+  queue: max # or a third release would cancel the second while it waits
 
 jobs:
   flutter:
-    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@ccafbc1d4ef4848c10a7a706b2816473d2fe2002 # v2.0.0
+    uses: clintmod/mobile-workflows/.github/workflows/flutter-release.yml@0437dc761bd998e4552b7303960991f82c85edfb # testing
     # A template can lower permissions but not raise them, so grant them here.
     permissions:
       contents: write # writes down which build shipped, in a GitHub Release
@@ -38,15 +39,18 @@ jobs:
       PLAY_JSON_KEY: ${{ secrets.PLAY_JSON_KEY }}
 
   # This repo is public, so anyone can download the files from a run. Apple puts the account
-  # owner's name in a signed app. Nothing needs these files once the upload is done.
+  # owner's name in a signed app. It deletes them after a failure too, so to retry one, use
+  # "Re-run all jobs", which builds again.
   delete-ios-files:
     if: always()
     needs: flutter
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
     permissions:
       actions: write
     steps:
-      - run: |
+      - shell: bash # without this, a failed list would look like nothing to delete
+        run: |
           for name in ios mobsf-ios; do
             gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$name" --jq '.artifacts[].id' |
               while read -r id; do gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"; done

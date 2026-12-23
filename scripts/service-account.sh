@@ -5,7 +5,7 @@
 #
 #   service-account.sh create
 #   service-account.sh remove
-#   service-account.sh run COMMAND...   runs COMMAND with the secrets in its environment
+#   service-account.sh run FILE COMMAND...   runs COMMAND with the secrets listed in FILE
 set -euo pipefail
 
 vault=mobile-demo
@@ -40,17 +40,19 @@ remove() {
 # Without a token in the environment or the Keychain, op falls back to Touch ID.
 run() {
   local token
-  [ $# -gt 0 ] || fail "Usage: $0 run COMMAND..."
+  [ $# -gt 1 ] || fail "Usage: $0 run FILE COMMAND..."
+  local file=$1
+  shift
   if [ -z "${OP_SERVICE_ACCOUNT_TOKEN:-}" ] && token=$(saved_token); then
     export OP_SERVICE_ACCOUNT_TOKEN=$token
   fi
   # COMMAND gets the secrets, but not the token that can read the whole vault.
-  exec op run --env-file=fastlane/secrets.env -- env -u OP_SERVICE_ACCOUNT_TOKEN "$@"
+  exec op run --env-file="$file" -- env -u OP_SERVICE_ACCOUNT_TOKEN "$@"
 }
 
 case "${1:-}" in
   create) create ;;
   remove) remove ;;
   run) shift; run "$@" ;;
-  *) fail "Usage: $0 create | remove | run COMMAND..." ;;
+  *) fail "Usage: $0 create | remove | run FILE COMMAND..." ;;
 esac

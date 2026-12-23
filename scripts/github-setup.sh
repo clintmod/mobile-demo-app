@@ -5,6 +5,7 @@
 #   signing: only a v* tag can use it
 #   beta:    the same, and you must approve each release
 #   production: the same as beta, for promoting to the public stores
+#   releases: once published, nobody can change its files, which say what build a version is
 set -euo pipefail
 
 repo=$(gh repo view --json nameWithOwner --jq .nameWithOwner)
@@ -73,3 +74,6 @@ environment signing "{$tags_only}"
 for name in beta production; do
   environment "$name" "{$tags_only, \"reviewers\": [{\"type\": \"User\", \"id\": $me}]}"
 done
+
+gh api --method PUT "repos/$repo/immutable-releases" >/dev/null
+echo "$repo: published releases can't be changed"
