@@ -3,3 +3,4 @@ git_url ENV["MATCH_GIT_PRIVATE_KEY"] ? "git@github.com:clintmod/mobile-certifica
 storage_mode "git"
 type "appstore"
 app_identifier "com.clintmod.mobiledemo"
+readonly true # match makes new certificates by default. Only the certificates lane may
